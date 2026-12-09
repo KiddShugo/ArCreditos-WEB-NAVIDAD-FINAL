@@ -165,6 +165,12 @@
     /* ---------------- uso personal ---------------- */
     celular: `<rect class="t" x="44" y="8" width="32" height="74" rx="6"/><rect class="k" x="47" y="12" width="26" height="66" rx="4"/>
       <rect class="s" x="55" y="15" width="10" height="3" rx="1.5"/><path class="l" d="M76 26v8M44 24v6M44 34v8"/>`,
+    tablet: `<rect class="t" x="20" y="16" width="80" height="58" rx="6"/><rect class="k" x="25" y="21" width="70" height="48" rx="2"/>
+      <circle class="s" cx="60" cy="18.5" r="1"/><path class="l" d="M32 60l14-14 10 10 8-8 14 12"/><circle class="l" cx="74" cy="32" r="4"/>`,
+    consola: `<path class="t" d="M30 10h14q5 0 5 5v65H30q-5 0-5-5V15q0-5 5-5z"/><path class="k" d="M44 10h6q5 0 5 5v65H44z"/>
+      <path class="l" d="M36 20v52"/>
+      <path class="t" d="M68 54q-8 0-9 10l-1 9q0 6 5 6 3 0 6-4l3-4h18l3 4q3 4 6 4 5 0 5-6l-1-9q-1-10-9-10z"/>
+      <path class="l" d="M70 60v8M66 64h8"/><circle class="s" cx="95" cy="61" r="1.4"/><circle class="s" cx="99" cy="65" r="1.4"/><path class="l" d="M80 58h10"/>`,
     notebook: `<rect class="t" x="26" y="14" width="68" height="46" rx="3"/><rect class="k" x="30" y="18" width="60" height="38"/>
       <path class="t" d="M14 62h92l-4 8q-1 2-3 2H21q-2 0-3-2z"/><path class="l" d="M52 66h16"/>`,
     secador: `<rect class="t" x="12" y="32" width="12" height="16" rx="2"/><rect class="t" x="24" y="26" width="56" height="28" rx="14"/>
