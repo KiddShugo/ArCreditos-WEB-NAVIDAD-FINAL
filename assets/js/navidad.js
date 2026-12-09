@@ -74,6 +74,47 @@
       brillo: Math.random() * 6.28, ritmo: Math.random() * 1.6 + 1.2
     };
   }
+  /* las luces solo se ven sobre las partes negras de la página: se buscan cada tanto los bloques oscuros
+     (header, hero, pie, recuadros negros) y los claros que tengan adentro (tarjetas blancas), y se recortan */
+  var oscuros = [], claros = [], ultimaBusqueda = -1e9;
+  function lum(el) {
+    var m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+    if (!m || (m[3] !== undefined && +m[3] < .5)) return -1;   // sin fondo propio
+    return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255;
+  }
+  function grande(el) {
+    var r = el.getBoundingClientRect();
+    if (r.width <= 120 || r.height <= 60) return false;
+    // lo que está escondido (el menú de Productos cerrado, paneles sin abrir) no cuenta
+    return el.checkVisibility ? el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : true;
+  }
+  function buscarFondos() {
+    oscuros = []; claros = [];
+    var todos = document.body.querySelectorAll('header, footer, section, aside, nav, div, main, article, ul, li, dialog');
+    for (var i = 0; i < todos.length; i++) {
+      var el = todos[i];
+      if (el === lienzo || !grande(el)) continue;
+      var l = lum(el);
+      if (l < 0) continue;
+      if (l < .25) oscuros.push(el);
+      else if (el.closest && oscuros.some(function (o) { return o.contains(el); })) claros.push(el);
+    }
+  }
+  function recortar() {
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.beginPath();
+    for (var i = 0; i < oscuros.length; i++) {
+      var r = oscuros[i].getBoundingClientRect();
+      if (r.bottom > 0 && r.top < H) ctx.rect(r.left, r.top, r.width, r.height);
+    }
+    ctx.fillStyle = '#000'; ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
+    for (var j = 0; j < claros.length; j++) {
+      var c = claros[j].getBoundingClientRect();
+      if (c.bottom > 0 && c.top < H) ctx.clearRect(c.left, c.top, c.width, c.height);
+    }
+  }
+
   function cuadro(t) {
     if (!corriendo) return;
     var dt = Math.min((t - (ultimo || t)) / 1000, .05); ultimo = t;
@@ -93,6 +134,8 @@
       ctx.fillStyle = 'rgba(255,240,170,' + (.6 + .4 * a) + ')';
       ctx.beginPath(); ctx.arc(x, l.y, l.r, 0, 6.2832); ctx.fill();
     }
+    if (t - ultimaBusqueda > 1500) { buscarFondos(); ultimaBusqueda = t; }
+    recortar();
     requestAnimationFrame(cuadro);
   }
   function arrancar() { if (corriendo) return; corriendo = true; ultimo = 0; requestAnimationFrame(cuadro); }
