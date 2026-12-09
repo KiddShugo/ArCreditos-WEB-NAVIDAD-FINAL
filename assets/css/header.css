@@ -290,10 +290,12 @@ main section[tabindex="-1"]:focus { outline: none; }
 /* teléfono: menú | nombre · sello | carrito (en el teléfono la barra de arriba es siempre la misma) */
 @media (max-width: 899px) {
   .hdr__topbar { grid-template-columns: 44px minmax(0, 1fr) auto minmax(0, 1fr) 44px; gap: 4px; }
-  .xmas .hdr__brand .brand-seal, .hdr__brand .brand-seal { width: 56px; height: 56px; }
   .hdr__burger { grid-column: 1; grid-row: 1; }
-  .hdr__name { grid-column: 2; justify-self: stretch; padding-left: 6px; min-width: 0; }
-  .hdr__name img { height: auto; width: 100%; max-width: 150px; }
+  /* en el teléfono no va el nombre: solo el sello al medio */
+  .hdr__name { display: none; }
   .hdr__brand { grid-column: 3; }
   .hdr__side { grid-column: 5; }
 }
+
+/* teléfono: el botón del menú sin recuadro, solo las dos rayitas */
+@media (max-width: 899px) { .hdr__burger { border: 0 !important; background: none; } }
