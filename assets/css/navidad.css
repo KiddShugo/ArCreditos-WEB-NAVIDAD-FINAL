@@ -38,8 +38,8 @@
 
 /* ---------------------------------------------------------------- tamaños */
 @media (max-width: 899px) {
-  .xmas .hdr__brand { margin-bottom: 4px; }
-  .xmas .hdr__brand .brand-seal { width: 64px; height: 64px; }
+  .xmas .hdr__brand { margin-bottom: 0; align-self: end; }
+  .xmas .hdr__brand .brand-seal { width: 38px; height: 38px; }
   .xm-greet { font-size: 14px; }
 }
 
