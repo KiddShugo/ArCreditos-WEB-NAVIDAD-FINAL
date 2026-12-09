@@ -281,7 +281,9 @@ main section[tabindex="-1"]:focus { outline: none; }
 /* ---------------------------------------------------------------- presentación: el sello al medio y el nombre a su izquierda.
    El carrito no va en la presentación: aparece en la barra que queda al bajar (.hdr__mini-cart). */
 .hdr__topbar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
-.hdr__name { grid-column: 1; grid-row: 1; justify-self: end; margin-right: var(--s-2, 8px); }
+.hdr__name { grid-column: 1; grid-row: 1; justify-self: start; margin: 0; }
+/* el nombre es un dibujo con las letras exactas del sello (Arial negrita), así se ve igual en todos los equipos */
+.hdr__name img { display: block; width: auto; height: clamp(16px, 1.5vw, 22px); }
 .hdr__brand { grid-column: 2; grid-row: 1; justify-self: center; }
 .hdr__side { grid-column: 3; grid-row: 1; justify-self: end; }
 @media (min-width: 900px) { .hdr__top .hdr__cart { display: none; } }
@@ -290,7 +292,8 @@ main section[tabindex="-1"]:focus { outline: none; }
   .hdr__topbar { grid-template-columns: 44px minmax(0, 1fr) auto minmax(0, 1fr) 44px; gap: 4px; }
   .xmas .hdr__brand .brand-seal, .hdr__brand .brand-seal { width: 56px; height: 56px; }
   .hdr__burger { grid-column: 1; grid-row: 1; }
-  .hdr__name { grid-column: 2; margin-right: 2px; font-size: clamp(10px, 2.9vw, 15px); letter-spacing: .02em; }
+  .hdr__name { grid-column: 2; justify-self: stretch; padding-left: 6px; min-width: 0; }
+  .hdr__name img { height: auto; width: 100%; max-width: 150px; }
   .hdr__brand { grid-column: 3; }
   .hdr__side { grid-column: 5; }
 }
