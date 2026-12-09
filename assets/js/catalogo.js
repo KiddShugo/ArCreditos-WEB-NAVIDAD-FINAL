@@ -60,7 +60,7 @@
   }
 
   /* piezas compartidas con la vitrina de destacados del inicio (assets/js/promos.js) */
-  AR.ui = { ICON, media, acciones };
+  AR.ui = { ICON, media, acciones, tarjeta };
 
   /* ------------------------------------------------------------ estado <-> dirección */
   const estado = { categoria: '', tipo: '', q: '', orden: '' };

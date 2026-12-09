@@ -254,3 +254,26 @@ main section[tabindex="-1"]:focus { outline: none; }
 }
 /* el sello nuevo trae su propio aro blanco: sin borde extra */
 .hdr__brand .brand-seal { border: 0; }
+
+/* ---------------------------------------------------------------- nombre con la letra del sello (Arial negrita, como "AR CREDITOS" del logo) */
+.hdr__name, .hdr__mini span, .nav__logo {
+  font-family: Arial, Helvetica, "Liberation Sans", sans-serif; font-weight: 700; letter-spacing: .1em;
+}
+.hdr__name { font-size: clamp(30px, 3vw, 42px); }
+@media (max-width: 899px) { .hdr__name { font-size: clamp(16px, 4.6vw, 22px); letter-spacing: .07em; } }
+
+/* ---------------------------------------------------------------- changuito: solo el dibujo, sin recuadro ni texto */
+.hdr__cart, .hdr__mini-cart { border: 0 !important; background: none !important; padding: 0 !important; width: 44px; justify-content: center; }
+.hdr__cart-label, .hdr__mini-cart > span:not(.cnt) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.hdr__cart svg { width: 30px; height: 30px; }
+.hdr__mini-cart svg { width: 24px; height: 24px; }
+.hdr__cart:hover, .hdr__mini-cart:hover { color: var(--ink); }
+.hdr__cart:hover svg, .hdr__mini-cart:hover svg { transform: scale(1.1); }
+.hdr__cart svg, .hdr__mini-cart svg { transition: transform .2s ease; }
+.hdr__cart .cnt, .hdr__mini-cart .cnt {
+  position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; font-size: 11px;
+  background: var(--ink); color: var(--bg);
+}
+.hdr__cart:hover .cnt, .hdr__mini-cart:hover .cnt { background: var(--ink); color: var(--bg); }

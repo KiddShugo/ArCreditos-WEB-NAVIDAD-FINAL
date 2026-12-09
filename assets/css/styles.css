@@ -414,3 +414,13 @@ footer.closing:not(:has(.closing__cta)) > .wrap { height: auto; grid-template-ro
 .hero__text .btn-row .btn--primary { height: 64px; padding-inline: var(--s-7); font-size: 19px; letter-spacing: .06em; }
 .hero__text .btn-row .btn--primary .m-arrow { width: 14px; height: 14px; }
 @media (max-width: 639px) { .hero__text .btn-row .btn--primary { height: 56px; font-size: 17px; width: 100%; } }
+
+/* ---------------------------------------------------------------- redes del pie: redondas */
+.footer__legal .socials a { border-radius: 50% !important; border: 0 !important; }
+
+/* ---------------------------------------------------------------- botones sin recuadro */
+.btn--secondary, .closing__btns > .btn--secondary { border-color: transparent !important; }
+.ctab { border-color: transparent !important; }
+.ctab:hover { box-shadow: none !important; }
+.cgrid .pc__fact:not(.pc__fact--value) { border: 0 !important; padding: 0 !important; }
+.pc__wa, .prod__plazo, .toast__action { border-color: transparent !important; }

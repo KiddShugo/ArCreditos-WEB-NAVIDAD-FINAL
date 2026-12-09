@@ -197,3 +197,7 @@ main > section.promos > .wrap { height: auto !important; display: block; }
   .promos__marcas ul { gap: 8px 16px; }
   .promos__marcas li { font-size: 13px; }
 }
+
+/* destacados: la grilla del catálogo, de a tres en la compu (son seis) */
+.cgrid--dest { margin-top: var(--s-6, 32px); }
+@media (min-width: 1024px) { .cgrid--dest { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 960px; margin-inline: auto; column-gap: 48px; } }
