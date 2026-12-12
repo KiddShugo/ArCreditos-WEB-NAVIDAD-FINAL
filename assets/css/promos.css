@@ -100,9 +100,9 @@ main > section.promos > .wrap { height: auto !important; display: block; }
 .ar-calm .vit.is-paused .vit__tab[aria-current="true"] .vit__prog i { animation-play-state: paused !important; }
 
 /* ---------------------------------------------------------------- cierre: hacia el catálogo completo */
-.promos__cta { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-7); align-items: center; margin-top: var(--s-8); padding: var(--s-7); }
+.promos__cta { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-7); align-items: center; margin-top: 0; padding: var(--s-7); }
 .promos__cta-txt { display: grid; gap: var(--s-4); justify-items: start; }
-.promos__cta h3 { font: 700 clamp(26px, 2.4vw, 36px)/1.05 var(--font-display); text-transform: uppercase; letter-spacing: .005em; max-width: 20ch; }
+.promos__cta h2 { font: 700 clamp(26px, 2.4vw, 36px)/1.05 var(--font-display); text-transform: uppercase; letter-spacing: .005em; max-width: 20ch; }
 .promos__n { display: block; font-size: clamp(72px, 8vw, 128px); line-height: .9; font-variant-numeric: tabular-nums; }
 .promos__cta-txt > p:not(.t-label) { color: var(--muted); max-width: 52ch; }
 .promos__cta .btn { margin-top: var(--s-2); gap: 10px; }
@@ -157,7 +157,7 @@ main > section.promos > .wrap { height: auto !important; display: block; }
   .vit__value { font-size: 40px !important; }
   .vit__actions .pc__add { height: 48px; }
   .vit__actions .pc__wa { width: 48px; height: 48px; }
-  .promos__cta { padding: var(--s-5); margin-top: var(--s-7); gap: var(--s-6); }
+  .promos__cta { padding: var(--s-5); gap: var(--s-6); }
   .promos__cta .btn { width: 100%; justify-content: center; }
   .promos__cats a { grid-template-columns: 60px minmax(0, 1fr) auto; gap: 12px; }
   .promos__cat-ilu { width: 60px; }
@@ -178,7 +178,7 @@ main > section.promos > .wrap { height: auto !important; display: block; }
 /* catálogo completo: más compacto. El número al lado del título, las marcas en una franja al pie */
 .promos__cta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: var(--s-6); padding: var(--s-6) var(--s-7); }
 .promos__cta-txt { gap: var(--s-3); }
-.promos__cta h3.promos__h { display: flex; align-items: flex-end; gap: 16px; max-width: none; }
+.promos__cta h2.promos__h { display: flex; align-items: flex-end; gap: 16px; max-width: none; }
 .promos__cta .promos__n { display: block; flex: none; font-size: clamp(56px, 5.4vw, 84px); line-height: .8; }
 .promos__h-txt { max-width: 14ch; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.05; }
 .promos__cta-txt strong { color: var(--ink); font-weight: 700; }
@@ -197,7 +197,3 @@ main > section.promos > .wrap { height: auto !important; display: block; }
   .promos__marcas ul { gap: 8px 16px; }
   .promos__marcas li { font-size: 13px; }
 }
-
-/* destacados: la grilla del catálogo, de a tres en la compu (son seis) */
-.cgrid--dest { margin-top: var(--s-6, 32px); }
-@media (min-width: 1024px) { .cgrid--dest { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 960px; margin-inline: auto; column-gap: 48px; } }

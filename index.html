@@ -22,7 +22,7 @@
 <meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -44,19 +44,21 @@
 <link rel="stylesheet" href="assets/moments/word-highlight/moment.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="assets/css/styles.css?v=202612091800">
-<link rel="stylesheet" href="assets/css/header.css?v=202612092300">
-<link rel="stylesheet" href="assets/css/navidad.css?v=202612092200">
+<link rel="stylesheet" href="assets/css/header.css?v=202612112300">
 <link rel="stylesheet" href="assets/css/catalogo.css?v=202612091800">
-<link rel="stylesheet" href="assets/css/promos.css?v=202612091800">
+<link rel="stylesheet" href="assets/css/banners.css?v=202612112300">
+<link rel="stylesheet" href="assets/css/promos.css?v=202612112300">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="preload" as="image" href="assets/img/banners/heladera-escritorio.webp?v=202612112300" media="(min-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/banners/heladera-celular.webp?v=202612112300" media="(max-width: 767px)" fetchpriority="high">
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 </head>
 <body>
 <!-- type: service (financiera de pago diario para comercios; site-kind other)
-     Sitio comercial de dos páginas: este inicio (con la vitrina de destacados) y catalogo.html (los 112 productos
+     Sitio comercial de dos páginas: este inicio (con los banners de destacados) y catalogo.html (los 112 productos
      de assets/data/productos.js, con búsqueda y filtros). Header de dos niveles, lista de consulta guardada en el
      navegador y envío por WhatsApp (número en assets/js/config.js).
      palette: brand (blanco y negro del sello). type: PT Sans Narrow (400/700), la misma de negrotm.com.
@@ -95,7 +97,7 @@
       <ul class="hdr__links">
         <li class="hdr__item"><a class="hdr__link" href="#top">Inicio</a></li>
         <li class="hdr__item hdr__item--drop">
-          <button class="hdr__link hdr__trigger" type="button" aria-expanded="false" aria-controls="menu-productos" data-seccion="destacados">
+          <button class="hdr__link hdr__trigger" type="button" aria-expanded="false" aria-controls="menu-productos" data-seccion="catalogo-completo">
             Productos
             <svg class="hdr__chev" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
@@ -129,7 +131,23 @@
 </header>
 
 <main id="contenido">
-  <section class="hero hero--split ground-inverse" id="top" data-enter aria-labelledby="hero-h">
+  <!-- BANNERS DE DESTACADOS: el carrusel se arma con los productos que tienen "destacado" y "banner" en
+       assets/data/productos.js (assets/js/promos.js). Las imágenes están en assets/img/banners/. -->
+  <section class="banners" id="destacados" aria-roledescription="carrusel" aria-labelledby="destacados-h" data-banners>
+    <h2 class="sr-only" id="destacados-h">Productos destacados</h2>
+    <div class="banners__marco" id="top">
+      <ul class="banners__pista" data-banners-pista tabindex="-1"></ul>
+      <button class="banners__flecha banners__flecha--ant" type="button" data-banners-ir="-1" aria-label="Banner anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button class="banners__flecha banners__flecha--sig" type="button" data-banners-ir="1" aria-label="Banner siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+    </div>
+    <div class="banners__pie">
+      <div class="banners__puntos" data-banners-puntos></div>
+      <button class="banners__pausa" type="button" data-banners-pausa aria-label="Pausar los banners"></button>
+    </div>
+    <noscript><p class="cnoscript">Para ver los productos destacados, activá JavaScript en tu navegador. También podés escribirnos por WhatsApp desde el pie de la página.</p></noscript>
+  </section>
+
+  <section class="hero hero--split ground-inverse" id="presentacion" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span><span>Desde 2018, más de <span data-ar-count="500">500</span> comercios equipados</span></p>
@@ -190,25 +208,13 @@
     </div></div>
   </section>
 
-  <!-- DESTACADOS: la vitrina se arma con los productos que tienen "destacado" en assets/data/productos.js
-       (assets/js/promos.js). Muestra el valor y el plazo informados, sin descuentos. El catálogo completo está en catalogo.html. -->
-  <section class="section promos" id="destacados" aria-labelledby="destacados-h">
+  <!-- CATÁLOGO COMPLETO: el total y las cuentas por categoría salen de assets/data/productos.js -->
+  <section class="section promos" id="catalogo-completo" aria-labelledby="promos-cta-h">
     <div class="wrap">
-      <div class="section-head section-head--split promos__head">
-        <div>
-          <h2 id="destacados-h">Destacados del catálogo</h2>
-          <p>Una selección de equipos para tu comercio y tu casa, siempre de primeras marcas. Sumalos al carrito o preguntanos por WhatsApp.</p>
-        </div>
-        <a class="tlink promos__all" href="catalogo.html">Ver los <span data-total-productos>112</span> productos<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      </div>
-
-      <ul class="cgrid cgrid--dest" data-vitrina aria-label="Productos destacados"></ul>
-      <noscript><p class="cnoscript">Para ver los productos destacados y armar tu consulta, activá JavaScript en tu navegador. También podés escribirnos por WhatsApp desde el pie de la página.</p></noscript>
-
       <aside class="promos__cta ground-inverse" aria-labelledby="promos-cta-h">
         <div class="promos__cta-txt">
           <p class="t-label">Catálogo completo</p>
-          <h3 id="promos-cta-h" class="promos__h"><span class="promos__n" data-contar data-total-productos>112</span> <span class="promos__h-txt">productos para tu comercio y tu casa</span></h3>
+          <h2 id="promos-cta-h" class="promos__h"><span class="promos__n" data-contar data-total-productos>112</span> <span class="promos__h-txt">productos para tu comercio y tu casa</span></h2>
           <p>Trabajamos solo con <strong>primeras marcas</strong>. Buscá por marca o modelo y sumá al carrito los que te interesan.</p>
           <a class="btn btn--primary" href="catalogo.html">Ver catálogo completo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
         </div>
@@ -463,16 +469,15 @@
 
 <!-- Orden de los scripts: configuración y datos primero; después la lógica, la interfaz y las animaciones -->
 <script src="assets/js/config.js?v=202611201900" defer></script>
-<script src="assets/data/productos.js?v=202612091900" defer></script>
+<script src="assets/data/productos.js?v=202612112300" defer></script>
 <script src="assets/js/ilustraciones.js?v=202612091800" defer></script>
 <script src="assets/js/catalogo-core.js?v=202611201900" defer></script>
 <script src="assets/js/whatsapp.js?v=202611201900" defer></script>
 <script src="assets/js/consulta.js?v=202612032300" defer></script>
 <script src="assets/js/catalogo.js?v=202612091800" defer></script>
-<script src="assets/js/promos.js?v=202612091800" defer></script>
+<script src="assets/js/promos.js?v=202612112300" defer></script>
 <script src="assets/js/header.js?v=202612040200" defer></script>
-<script src="assets/js/main.js?v=202612041100" defer></script>
-<script src="assets/js/navidad.js?v=202612091800" defer></script>
+<script src="assets/js/main.js?v=202612112300" defer></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <nav class="social-float" aria-label="WhatsApp de AR Créditos">

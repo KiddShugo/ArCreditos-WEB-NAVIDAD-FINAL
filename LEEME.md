@@ -5,7 +5,7 @@ todo lo que hace el catálogo ocurre en el navegador del visitante.
 
 Tiene dos páginas:
 
-- `index.html`: el inicio, con la vitrina de **destacados** (sección `#destacados`) y el resto de la landing.
+- `index.html`: el inicio, con los **banners de destacados** (sección `#destacados`) y el resto de la landing.
 - `catalogo.html`: el **catálogo completo** (112 productos) con búsqueda, filtros por categoría y tipo, y orden.
 
 Las dos comparten el head, el header, el pie, la lista de consulta y el detalle de producto: si se cambia uno
@@ -18,11 +18,12 @@ de esos bloques en una página, hay que cambiarlo también en la otra. Los enlac
 |--------------------------------------------------|------------------------------------------|
 | Número de WhatsApp y textos del mensaje          | `assets/js/config.js`                    |
 | Productos, categorías y tipos                    | `assets/data/productos.js`               |
-| Qué productos salen en "Destacados" y en qué orden | `assets/data/productos.js` (campo `destacado: 1, 2, 3…`) |
+| Qué productos salen en los banners y en qué orden | `assets/data/productos.js` (campos `destacado: 1, 2, 3…` y `banner`) |
+| Imágenes de los banners                          | `assets/img/banners/` (una `-escritorio` de 2400 × 1000 y una `-celular` de 1080 × 1350 por producto) |
 | Fotos de producto                                | `assets/img/productos/` (ver su LEEME)   |
 | Textos de las secciones, zonas, preguntas        | `index.html`                             |
 | Textos del encabezado del catálogo               | `catalogo.html`                          |
-| Estilos del header / catálogo / destacados / resto | `assets/css/header.css`, `catalogo.css`, `promos.css`, `styles.css` |
+| Estilos del header / catálogo / destacados / resto | `assets/css/header.css`, `catalogo.css`, `banners.css` y `promos.css`, `styles.css` |
 
 Después de cambiar un `.css` o `.js`, subir el número `?v=` de ese archivo en `index.html` **y en
 `catalogo.html`** para que los navegadores no usen la versión vieja guardada.
@@ -34,7 +35,7 @@ Después de cambiar un `.css` o `.js`, subir el número `?v=` de ese archivo en 
 - `assets/js/catalogo-core.js`: búsqueda, filtros y orden (sin interfaz).
 - `assets/js/catalogo.js`: pestañas, buscador, tarjetas y "ver más" (en `catalogo.html`) y el detalle del
   producto (en las dos páginas).
-- `assets/js/promos.js`: la vitrina de destacados del inicio (pasa sola cada 7 segundos, con pausa) y el bloque
+- `assets/js/promos.js`: los banners de destacados del inicio (pasan solos cada 6 segundos, con pausa) y el bloque
   que lleva al catálogo completo. Muestra el valor y el plazo informados: no inventa descuentos ni ofertas.
 - `assets/js/consulta.js`: lista de consulta (se guarda en el navegador con `localStorage`).
 - `assets/js/whatsapp.js`: arma todos los enlaces y mensajes de WhatsApp.

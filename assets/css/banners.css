@@ -1,0 +1,75 @@
+/* AR Créditos · BANNERS DE DESTACADOS: el carrusel que abre la página de inicio (assets/js/promos.js).
+   Cada banner es una imagen de punta a punta con el título y el botón encima. El texto es HTML, no parte de la
+   imagen: se edita en assets/data/productos.js. */
+.banners { background: var(--p-bg); }
+.banners__marco { position: relative; overflow: hidden; background: #8a6546; }
+.banners__pista {
+  list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.banners__pista::-webkit-scrollbar { display: none; }
+.banners__pista:focus { outline: none; }
+
+.banner { position: relative; flex: 0 0 100%; aspect-ratio: 12 / 5; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; }
+.banner__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* sombra cálida detrás del texto, para que el blanco se lea bien */
+.banner::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgb(48 27 12 / .62), rgb(48 27 12 / .4) 28%, transparent 50%); }
+.banner__txt {
+  position: absolute; z-index: 2; inset: 0 auto 0 max(76px, 6.5vw); width: 36%;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: clamp(12px, 1.5vw, 26px); color: #fff;
+}
+.banner__titulo {
+  margin: 0; font: 400 clamp(36px, 6.3vw, 124px)/1.02 "Anton", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: 0;
+  text-wrap: balance; color: #fff;
+}
+.banner__datos { margin: 0; font: 700 clamp(14px, 1.3vw, 22px)/1.35 var(--font-text); color: #fff; }
+.banner__datos span { white-space: nowrap; }
+.banner__datos span + span::before { content: "·"; margin-inline: .5em; }
+.banner__btn {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 clamp(22px, 2.4vw, 40px);
+  background: #fff; color: #141414; font: 700 clamp(16px, 1.3vw, 21px)/1 var(--font-text); text-transform: uppercase; letter-spacing: .04em;
+  transition: background-color .2s ease, color .2s ease;
+}
+/* todo el banner lleva al producto */
+.banner__btn::after { content: ""; position: absolute; inset: 0 -100vw; }
+.banner:hover .banner__btn { background: #141414; color: #fff; }
+.banner__btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+.banners__flecha {
+  position: absolute; z-index: 3; top: 50%; translate: 0 -50%; width: 44px; height: 44px; padding: 0; display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: rgb(20 20 20 / .78); color: #fff; cursor: pointer; transition: background-color .2s ease;
+}
+.banners__flecha:hover { background: #000; }
+.banners__flecha:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.banners__flecha--ant { left: 1.4vw; }
+.banners__flecha--sig { right: 1.4vw; }
+.banners__flecha svg, .banners__pausa svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.banners__pie { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 10px 16px; }
+.banners__puntos { display: flex; }
+.banners__punto { width: 28px; height: 44px; padding: 0; display: grid; place-items: center; border: 0; background: none; cursor: pointer; }
+.banners__punto::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #8b8a87; transition: background-color .2s ease; }
+.banners__punto:hover::before, .banners__punto[aria-current="true"]::before { background: #141414; }
+.banners__pausa { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: 0; background: none; color: #141414; cursor: pointer; }
+.banners__pausa svg { width: 16px; height: 16px; }
+.banners__punto:focus-visible, .banners__pausa:focus-visible { outline: 2px solid #141414; outline-offset: -4px; }
+
+/* la sección mide lo que mide el banner (el sistema le da una pantalla entera a cada sección) */
+main > section.banners { padding: var(--nav) 0 0 !important; height: auto !important; min-height: 0 !important; display: block; }
+/* el hero ya no es lo primero: no hace falta dejarle lugar al header */
+.banners ~ .hero { --nav: 0px; }
+
+/* teléfono: imagen vertical, el texto arriba y el producto abajo */
+@media (max-width: 767px) {
+  .banner { aspect-ratio: 4 / 5; }
+  .banner::before { background: linear-gradient(180deg, rgb(48 27 12 / .66), rgb(48 27 12 / .5) 26%, transparent 46%); }
+  .banner__txt { inset: 5% 16px auto; width: auto; align-items: center; justify-content: flex-start; text-align: center; gap: clamp(8px, 2.4vw, 16px); }
+  .banner__titulo { font-size: clamp(28px, 9.8vw, 72px); }
+  .banner__datos { font-size: clamp(14px, 4vw, 24px); }
+  .banners__flecha { top: auto; bottom: -56px; translate: none; background: none; color: #141414; }
+  .banners__flecha:hover { background: none; }
+  .banners__flecha:focus-visible { outline-color: #141414; outline-offset: -4px; }
+  .banners__marco { overflow: visible; }
+  .banners__flecha--ant { left: 8px; }
+  .banners__flecha--sig { right: 8px; }
+}
