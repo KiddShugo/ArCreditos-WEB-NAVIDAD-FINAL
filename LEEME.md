@@ -5,7 +5,7 @@ todo lo que hace el catálogo ocurre en el navegador del visitante.
 
 Tiene dos páginas:
 
-- `index.html`: el inicio, con los **banners de destacados** (sección `#destacados`) y el resto de la landing.
+- `index.html`: el inicio, con los **banners de destacados** (sección `#destacados`) debajo de la presentación, y el resto de la landing.
 - `catalogo.html`: el **catálogo completo** (112 productos) con búsqueda, filtros por categoría y tipo, y orden.
 
 Las dos comparten el head, el header, el pie, la lista de consulta y el detalle de producto: si se cambia uno

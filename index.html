@@ -46,12 +46,10 @@
 <link rel="stylesheet" href="assets/css/styles.css?v=202612091800">
 <link rel="stylesheet" href="assets/css/header.css?v=202612112300">
 <link rel="stylesheet" href="assets/css/catalogo.css?v=202612091800">
-<link rel="stylesheet" href="assets/css/banners.css?v=202612112300">
+<link rel="stylesheet" href="assets/css/banners.css?v=202612121200">
 <link rel="stylesheet" href="assets/css/promos.css?v=202612112300">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="preload" as="image" href="assets/img/banners/heladera-escritorio.webp?v=202612112300" media="(min-width: 768px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/img/banners/heladera-celular.webp?v=202612112300" media="(max-width: 767px)" fetchpriority="high">
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
@@ -131,23 +129,7 @@
 </header>
 
 <main id="contenido">
-  <!-- BANNERS DE DESTACADOS: el carrusel se arma con los productos que tienen "destacado" y "banner" en
-       assets/data/productos.js (assets/js/promos.js). Las imágenes están en assets/img/banners/. -->
-  <section class="banners" id="destacados" aria-roledescription="carrusel" aria-labelledby="destacados-h" data-banners>
-    <h2 class="sr-only" id="destacados-h">Productos destacados</h2>
-    <div class="banners__marco" id="top">
-      <ul class="banners__pista" data-banners-pista tabindex="-1"></ul>
-      <button class="banners__flecha banners__flecha--ant" type="button" data-banners-ir="-1" aria-label="Banner anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
-      <button class="banners__flecha banners__flecha--sig" type="button" data-banners-ir="1" aria-label="Banner siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
-    </div>
-    <div class="banners__pie">
-      <div class="banners__puntos" data-banners-puntos></div>
-      <button class="banners__pausa" type="button" data-banners-pausa aria-label="Pausar los banners"></button>
-    </div>
-    <noscript><p class="cnoscript">Para ver los productos destacados, activá JavaScript en tu navegador. También podés escribirnos por WhatsApp desde el pie de la página.</p></noscript>
-  </section>
-
-  <section class="hero hero--split ground-inverse" id="presentacion" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--split ground-inverse" id="top" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span><span>Desde 2018, más de <span data-ar-count="500">500</span> comercios equipados</span></p>
@@ -206,6 +188,22 @@
         </div>
       </div>
     </div></div>
+  </section>
+
+  <!-- BANNERS DE DESTACADOS: el carrusel se arma con los productos que tienen "destacado" y "banner" en
+       assets/data/productos.js (assets/js/promos.js). Las imágenes están en assets/img/banners/. -->
+  <section class="banners" id="destacados" aria-roledescription="carrusel" aria-labelledby="destacados-h" data-banners>
+    <h2 class="sr-only" id="destacados-h">Productos destacados</h2>
+    <div class="banners__marco">
+      <ul class="banners__pista" data-banners-pista tabindex="-1"></ul>
+      <button class="banners__flecha banners__flecha--ant" type="button" data-banners-ir="-1" aria-label="Banner anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button class="banners__flecha banners__flecha--sig" type="button" data-banners-ir="1" aria-label="Banner siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+    </div>
+    <div class="banners__pie">
+      <div class="banners__puntos" data-banners-puntos></div>
+      <button class="banners__pausa" type="button" data-banners-pausa aria-label="Pausar los banners"></button>
+    </div>
+    <noscript><p class="cnoscript">Para ver los productos destacados, activá JavaScript en tu navegador. También podés escribirnos por WhatsApp desde el pie de la página.</p></noscript>
   </section>
 
   <!-- CATÁLOGO COMPLETO: el total y las cuentas por categoría salen de assets/data/productos.js -->
@@ -475,7 +473,7 @@
 <script src="assets/js/whatsapp.js?v=202611201900" defer></script>
 <script src="assets/js/consulta.js?v=202612032300" defer></script>
 <script src="assets/js/catalogo.js?v=202612091800" defer></script>
-<script src="assets/js/promos.js?v=202612112300" defer></script>
+<script src="assets/js/promos.js?v=202612121200" defer></script>
 <script src="assets/js/header.js?v=202612040200" defer></script>
 <script src="assets/js/main.js?v=202612112300" defer></script>
 <script type="module" src="assets/system.js"></script>

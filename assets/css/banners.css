@@ -1,7 +1,7 @@
-/* AR Créditos · BANNERS DE DESTACADOS: el carrusel que abre la página de inicio (assets/js/promos.js).
+/* AR Créditos · BANNERS DE DESTACADOS: el carrusel que va debajo de la presentación del inicio (assets/js/promos.js).
    Cada banner es una imagen de punta a punta con el título y el botón encima. El texto es HTML, no parte de la
    imagen: se edita en assets/data/productos.js. */
-.banners { background: var(--p-bg); }
+.banners { background: var(--p-bg); scroll-margin-top: 48px; } /* alto del header ya achicado, para que no tape el título */
 .banners__marco { position: relative; overflow: hidden; background: #8a6546; }
 .banners__pista {
   list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; overscroll-behavior-x: contain;
@@ -55,9 +55,9 @@
 .banners__punto:focus-visible, .banners__pausa:focus-visible { outline: 2px solid #141414; outline-offset: -4px; }
 
 /* la sección mide lo que mide el banner (el sistema le da una pantalla entera a cada sección) */
-main > section.banners { padding: var(--nav) 0 0 !important; height: auto !important; min-height: 0 !important; display: block; }
-/* el hero ya no es lo primero: no hace falta dejarle lugar al header */
-.banners ~ .hero { --nav: 0px; }
+main > section.banners { padding: 0 !important; height: auto !important; min-height: 0 !important; display: block; }
+
+@media (max-width: 899px) { .banners { scroll-margin-top: 96px; } }
 
 /* teléfono: imagen vertical, el texto arriba y el producto abajo */
 @media (max-width: 767px) {

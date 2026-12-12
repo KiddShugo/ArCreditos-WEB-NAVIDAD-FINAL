@@ -27,7 +27,7 @@
       const img = (v) => `assets/img/banners/${p.banner.imagen}-${v}.webp?v=${VERSION}`;
       return `<li class="banner" role="group" aria-roledescription="banner" aria-label="${i + 1} de ${n}">
         <picture><source media="(max-width: 767px)" srcset="${img('celular')}" width="1080" height="1350">
-          <img class="banner__img" src="${img('escritorio')}" alt="${C.esc(p.nombre)} con galletitas de jengibre y luces cálidas" width="2400" height="1000" decoding="async" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></picture>
+          <img class="banner__img" src="${img('escritorio')}" alt="${C.esc(p.nombre)} con galletitas de jengibre y luces cálidas" width="2400" height="1000" decoding="async" loading="lazy"></picture>
         <div class="banner__txt">
           <h3 class="banner__titulo">${C.esc(p.banner.titulo)}</h3>
           <p class="banner__datos"><span>Plazo: ${C.esc(C.textoPlazo(p))}</span><span>Valor informado: ${C.esc(C.textoValor(p))}</span></p>
