@@ -20,7 +20,7 @@ de esos bloques en una página, hay que cambiarlo también en la otra. Los enlac
 | Productos, categorías y tipos                    | `assets/data/productos.js`               |
 | Qué productos salen en los banners y en qué orden | `assets/data/productos.js` (campos `destacado: 1, 2, 3…` y `banner`) |
 | Imágenes de los banners                          | `assets/img/banners/`: por producto, un fondo `-escritorio` (2400 × 1000) y uno `-celular` (1080 × 1350) **sin** producto ni muñecos, y el producto aparte (`-producto`) |
-| Muñecos de jengibre y su animación               | `assets/img/jengibre/` (un recorte por muñeco) y `assets/data/jengibre.js` (dónde va el producto, dónde va cada muñeco y qué movimiento hace) |
+| Muñecos de jengibre y su animación               | `assets/img/jengibre/` (un recorte por muñeco) y `assets/data/jengibre.js` (dónde va el producto, dónde va cada muñeco y qué movimiento hace, y por dónde pasan las guirnaldas de luces) |
 | Fotos de producto                                | `assets/img/productos/` (ver su LEEME)   |
 | Textos de las secciones, zonas, preguntas        | `index.html`                             |
 | Textos del encabezado del catálogo               | `catalogo.html`                          |
