@@ -16,7 +16,7 @@
     if (!root) return;
     const lista = C.productos.filter((p) => p.destacado && p.banner).sort((a, b) => a.destacado - b.destacado);
     if (!lista.length) { root.hidden = true; return; }
-    const DURACION = 6000, VERSION = '202612151900';
+    const DURACION = 6000, VERSION = '202612152100';
     const ICONO_PAUSA = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg>';
     const ICONO_SEGUIR = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3v10l8-5Z"/></svg>';
     const pista = root.querySelector('[data-banners-pista]');
@@ -24,21 +24,29 @@
     const pausa = root.querySelector('[data-banners-pausa]');
     const n = lista.length + 1;   // + el saludo de Navidad al final
 
-    // muñecos de jengibre animados encima de la foto (assets/data/jengibre.js): un grupo para escritorio y otro para celular
-    const muñecos = AR.jengibre || {};
-    const jengibre = (clave) => ['escritorio', 'celular'].map((v) => {
-      const lista = (muñecos[clave] || {})[v] || [];
-      if (!lista.length) return '';
-      return `<div class="jengibre jengibre--${v}" aria-hidden="true">${lista.map((f, k) =>
-        `<img class="jengibre__m jengibre__m--${f.mov}" src="assets/img/jengibre/${f.img}.webp?v=${VERSION}" alt="" decoding="async" loading="lazy"
-          style="left:${f.x}%;top:${f.y}%;width:${f.w}%;height:${f.h}%;--retraso:${(k * -0.7).toFixed(1)}s">`).join('')}</div>`;
+    // escena por capas (assets/data/jengibre.js): fondo (la foto del banner), producto y muñecos de jengibre animados.
+    // Hay una escena para escritorio y otra para celular; el CSS muestra la que corresponde.
+    const escenas = AR.escenas || {};
+    const pos = (o) => `left:${o.x}%;top:${o.y}%;width:${o.w}%;height:${o.h}%`;
+    const escena = (p) => ['escritorio', 'celular'].map((v) => {
+      const e = (escenas[p.banner.imagen] || {})[v];
+      if (!e) return '';
+      const muñeco = (f, k) => `<img class="jengibre__m jengibre__m--${f.mov}${f.detras ? ' jengibre__m--detras' : ''}" src="assets/img/jengibre/${f.img}.webp?v=${VERSION}" alt="" decoding="async" loading="lazy" style="${pos(f)};--retraso:${(k * -0.45).toFixed(2)}s">`;
+      const sombra = (f) => f.sombra ? `<span class="escena__sombra" style="left:${f.x + f.w * .08}%;top:${f.y + f.h * .955}%;width:${f.w * .84}%"></span>` : '';
+      const pr = e.producto;
+      return `<div class="escena escena--${v}">
+          ${e.muñecos.map(sombra).join('')}<span class="escena__sombra escena__sombra--producto" style="left:${pr.x}%;top:${pr.y + pr.h * .975}%;width:${pr.w}%"></span>
+          ${e.muñecos.map((f, k) => f.detras ? muñeco(f, k) : '').join('')}
+          <img class="escena__producto" src="assets/img/banners/${p.banner.imagen}-producto.webp?v=${VERSION}" alt="" decoding="async" loading="lazy" style="${pos(pr)}">
+          ${e.muñecos.map((f, k) => f.detras ? '' : muñeco(f, k)).join('')}
+        </div>`;
     }).join('');
     const banner = (p, i) => {
       const img = (v) => `assets/img/banners/${p.banner.imagen}-${v}.webp?v=${VERSION}`;
       return `<li class="banner" role="group" aria-roledescription="banner" aria-label="${i + 1} de ${n}">
         <picture><source media="(max-width: 767px)" srcset="${img('celular')}" width="1080" height="1350">
-          <img class="banner__img" src="${img('escritorio')}" alt="${C.esc(p.nombre)} con galletitas de jengibre y luces cálidas" width="2400" height="1000" decoding="async" loading="lazy"></picture>
-        ${jengibre(p.banner.imagen)}
+          <img class="banner__img" src="${img('escritorio')}" alt="${C.esc(p.nombre)} con galletitas de jengibre que se mueven" width="2400" height="1000" decoding="async" loading="lazy"></picture>
+        <div class="escenas" aria-hidden="true">${escena(p)}</div>
         <div class="banner__txt">
           <h3 class="banner__titulo">${C.esc(p.banner.titulo)}</h3>
           <p class="banner__datos"><span>Plazo: ${C.esc(C.textoPlazo(p))}</span><span>Valor informado: ${C.esc(C.textoValor(p))}</span></p>

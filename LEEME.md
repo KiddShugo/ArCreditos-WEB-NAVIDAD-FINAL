@@ -19,8 +19,8 @@ de esos bloques en una página, hay que cambiarlo también en la otra. Los enlac
 | Número de WhatsApp y textos del mensaje          | `assets/js/config.js`                    |
 | Productos, categorías y tipos                    | `assets/data/productos.js`               |
 | Qué productos salen en los banners y en qué orden | `assets/data/productos.js` (campos `destacado: 1, 2, 3…` y `banner`) |
-| Imágenes de los banners                          | `assets/img/banners/` (una `-escritorio` de 2400 × 1000 y una `-celular` de 1080 × 1350 por producto). Tienen borrada la silueta de los muñecos de jengibre, que van aparte y animados: si se cambia una imagen, hay que volver a recortar sus muñecos |
-| Muñecos de jengibre animados                     | `assets/img/jengibre/` (un recorte por muñeco) y `assets/data/jengibre.js` (posición y movimiento de cada uno) |
+| Imágenes de los banners                          | `assets/img/banners/`: por producto, un fondo `-escritorio` (2400 × 1000) y uno `-celular` (1080 × 1350) **sin** producto ni muñecos, y el producto aparte (`-producto`) |
+| Muñecos de jengibre y su animación               | `assets/img/jengibre/` (un recorte por muñeco) y `assets/data/jengibre.js` (dónde va el producto, dónde va cada muñeco y qué movimiento hace) |
 | Fotos de producto                                | `assets/img/productos/` (ver su LEEME)   |
 | Textos de las secciones, zonas, preguntas        | `index.html`                             |
 | Textos del encabezado del catálogo               | `catalogo.html`                          |
