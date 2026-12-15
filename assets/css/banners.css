@@ -126,26 +126,34 @@ main > section.banners { padding: 0 !important; height: auto !important; min-hei
 }
 
 /* ------------------------------------------------ MUÑECOS DE JENGIBRE ANIMADOS (assets/data/jengibre.js)
-   Cada muñeco es una imagen recortada que va encima de la foto, en el mismo lugar donde estaba. Se mueven poco
-   y desde los pies, para que sigan apoyados. El botón de pausa del carrusel también los frena. */
+   La foto del banner queda como está (con los productos intactos) y cada muñeco recortado va justo encima del suyo.
+   Se mueven siempre un poco agrandados (escala 1 o más), así tapan al muñeco de la foto y nunca dejan ver un hueco.
+   El botón de pausa del carrusel también los frena. */
 .jengibre { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .jengibre--celular { display: none; }
 .jengibre__m {
   position: absolute; max-width: none; transform-origin: 50% 100%;
-  animation: var(--mov) var(--dur, 2.4s) ease-in-out var(--retraso, 0s) infinite alternate;
+  animation: var(--mov) var(--dur, 1.4s) ease-in-out var(--retraso, 0s) infinite alternate;
 }
-.jengibre__m--balanceo { --mov: jengibre-balanceo; --dur: 1.6s; }
-.jengibre__m--saltito  { --mov: jengibre-saltito; --dur: .9s; animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
-.jengibre__m--sentado  { --mov: jengibre-sentado; --dur: 1.4s; transform-origin: 50% 92%; }
-.jengibre__m--asoma    { --mov: jengibre-asoma; --dur: 1.8s; transform-origin: 50% 95%; }
-.jengibre__m--pila     { --mov: jengibre-pila; --dur: 2s; }
-@keyframes jengibre-balanceo { from { rotate: -4deg; } to { rotate: 4deg; } }
-@keyframes jengibre-saltito  { 0%, 30% { translate: 0 0; scale: 1.03 .96; } 100% { translate: 0 -4%; scale: .98 1.02; } }
-@keyframes jengibre-sentado  { from { rotate: -5deg; } to { rotate: 5deg; } }
-@keyframes jengibre-asoma    { from { rotate: -4deg; translate: 0 2%; } to { rotate: 4deg; translate: 0 -2%; } }
-@keyframes jengibre-pila     { from { rotate: -1.8deg; } to { rotate: 1.8deg; } }
-.banners--quietos .jengibre__m { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .jengibre__m { animation: none; } }
+.jengibre__m--balanceo { --mov: jengibre-balanceo; --dur: 1.3s; }
+.jengibre__m--saltito  { --mov: jengibre-estira; --dur: .7s; }
+.jengibre__m--sentado  { --mov: jengibre-balanceo; --dur: 1.1s; transform-origin: 50% 92%; }
+.jengibre__m--asoma    { --mov: jengibre-estira; --dur: .9s; }
+.jengibre__m--pila     { --mov: jengibre-pila; --dur: 1.5s; }
+@keyframes jengibre-balanceo { 0% { scale: 1.035 1.05; rotate: -1.2deg; } 50% { scale: 1.05 1.08; rotate: 0deg; } 100% { scale: 1.035 1.05; rotate: 1.2deg; } }
+@keyframes jengibre-estira   { from { scale: 1.02 1.02; } to { scale: 1.05 1.1; } }
+@keyframes jengibre-pila     { from { scale: 1.02 1.02; rotate: -.6deg; } to { scale: 1.035 1.05; rotate: .6deg; } }
+
+/* bastones del banner "Navidad AR": se mecen desde la punta que sale del borde */
+.navidad-ar__baston-g { transform-box: view-box; transform-origin: 38px 210px; animation: baston-mece 1.8s ease-in-out infinite alternate; }
+.navidad-ar__baston.b2 .navidad-ar__baston-g { animation-delay: -.6s; animation-duration: 2.1s; }
+.navidad-ar__baston.b3 .navidad-ar__baston-g { animation-delay: -1.2s; animation-duration: 1.6s; }
+.navidad-ar__baston.b4 .navidad-ar__baston-g { animation-delay: -.3s; animation-duration: 2s; }
+.navidad-ar__baston.b5 .navidad-ar__baston-g { animation-delay: -.9s; animation-duration: 1.7s; }
+@keyframes baston-mece { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+
+.banners--quietos .jengibre__m, .banners--quietos .navidad-ar__baston-g { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .jengibre__m, .navidad-ar__baston-g { animation: none; } }
 @media (max-width: 767px) {
   .jengibre--escritorio { display: none; }
   .jengibre--celular { display: block; }

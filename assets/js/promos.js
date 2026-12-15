@@ -16,7 +16,7 @@
     if (!root) return;
     const lista = C.productos.filter((p) => p.destacado && p.banner).sort((a, b) => a.destacado - b.destacado);
     if (!lista.length) { root.hidden = true; return; }
-    const DURACION = 6000, VERSION = '202612151500';
+    const DURACION = 6000, VERSION = '202612151700';
     const ICONO_PAUSA = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg>';
     const ICONO_SEGUIR = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3v10l8-5Z"/></svg>';
     const pista = root.querySelector('[data-banners-pista]');
@@ -48,9 +48,9 @@
     };
     // saludo de fin de año: fondo de azulejos y bastones dibujados en CSS/SVG (banners.css), sin producto ni botón
     const baston = (cls) => `<svg class="navidad-ar__baston ${cls}" viewBox="0 0 120 220" aria-hidden="true">
-        <path class="navidad-ar__baston-base" d="M38 210V70a32 32 0 0 1 64 0v14"/>
+        <g class="navidad-ar__baston-g"><path class="navidad-ar__baston-base" d="M38 210V70a32 32 0 0 1 64 0v14"/>
         <path class="navidad-ar__baston-rayas" d="M38 210V70a32 32 0 0 1 64 0v14"/>
-        <path class="navidad-ar__baston-brillo" d="M31 200V72a39 39 0 0 1 20-34"/></svg>`;
+        <path class="navidad-ar__baston-brillo" d="M31 200V72a39 39 0 0 1 20-34"/></g></svg>`;
     const bannerNavidad = `<li class="banner navidad-ar" role="group" aria-roledescription="banner" aria-label="${n} de ${n}">
         ${baston('b1 rojo')}${baston('b2 negro')}${baston('b3 negro')}${baston('b4 negro')}${baston('b5 rojo')}
         <div class="navidad-ar__txt">
