@@ -1,5 +1,5 @@
 /* AR Créditos · MUÑECOS DE JENGIBRE ANIMADOS de los banners del inicio (assets/js/promos.js, assets/css/banners.css).
-   Cada muñeco es una imagen aparte en assets/img/jengibre/ que va justo encima del mismo muñeco en la foto del banner.
+   Cada muñeco es una imagen aparte en assets/img/jengibre/ que va encima de la foto del banner, en el lugar donde se borró su silueta.
    Posición y tamaño en % de la imagen del banner (x, y: esquina de arriba a la izquierda; w, h: ancho y alto).
    mov: balanceo (se mece), saltito (se estira hacia arriba), sentado, asoma (detrás del joystick) o pila (los dos apilados).
    Generado a partir de las imágenes originales de los banners. */

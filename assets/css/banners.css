@@ -126,9 +126,8 @@ main > section.banners { padding: 0 !important; height: auto !important; min-hei
 }
 
 /* ------------------------------------------------ MUÑECOS DE JENGIBRE ANIMADOS (assets/data/jengibre.js)
-   La foto del banner queda como está (con los productos intactos) y cada muñeco recortado va justo encima del suyo.
-   Se mueven siempre un poco agrandados (escala 1 o más), así tapan al muñeco de la foto y nunca dejan ver un hueco.
-   El botón de pausa del carrusel también los frena. */
+   En la foto del banner se borró solo la silueta exacta de cada muñeco (el producto queda nítido) y el muñeco recortado
+   va en ese mismo lugar. Se mueven poco y desde los pies, para no destapar el producto. El botón de pausa los frena. */
 .jengibre { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .jengibre--celular { display: none; }
 .jengibre__m {
@@ -140,9 +139,9 @@ main > section.banners { padding: 0 !important; height: auto !important; min-hei
 .jengibre__m--sentado  { --mov: jengibre-balanceo; --dur: 1.1s; transform-origin: 50% 92%; }
 .jengibre__m--asoma    { --mov: jengibre-estira; --dur: .9s; }
 .jengibre__m--pila     { --mov: jengibre-pila; --dur: 1.5s; }
-@keyframes jengibre-balanceo { 0% { scale: 1.035 1.05; rotate: -1.2deg; } 50% { scale: 1.05 1.08; rotate: 0deg; } 100% { scale: 1.035 1.05; rotate: 1.2deg; } }
-@keyframes jengibre-estira   { from { scale: 1.02 1.02; } to { scale: 1.05 1.1; } }
-@keyframes jengibre-pila     { from { scale: 1.02 1.02; rotate: -.6deg; } to { scale: 1.035 1.05; rotate: .6deg; } }
+@keyframes jengibre-balanceo { from { rotate: -2.5deg; } to { rotate: 2.5deg; } }
+@keyframes jengibre-estira   { from { scale: 1 1; } to { scale: 1.02 1.07; } }
+@keyframes jengibre-pila     { from { rotate: -1deg; } to { rotate: 1deg; } }
 
 /* bastones del banner "Navidad AR": se mecen desde la punta que sale del borde */
 .navidad-ar__baston-g { transform-box: view-box; transform-origin: 38px 210px; animation: baston-mece 1.8s ease-in-out infinite alternate; }
