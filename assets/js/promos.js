@@ -1,7 +1,8 @@
 /* AR Créditos · BANNERS DE DESTACADOS y bloque "Catálogo completo" de la página de inicio.
-   Los banners son los productos con "destacado" y "banner" en assets/data/productos.js, en ese orden. Pasan solos
-   cada 6 segundos; se frenan con el botón de pausa, con el mouse encima, con el foco adentro o si la persona
-   usa las flechas, los puntos o el dedo. Con "reducir movimiento" no pasan solos. */
+   Los banners son los productos con "destacado" y "banner" en assets/data/productos.js, en ese orden, y al final el
+   saludo "Navidad AR" (bannerNavidad, abajo). Pasan solos cada 6 segundos y siguen pasando aunque la persona use
+   las flechas, los puntos o el dedo (el conteo vuelve a empezar). Solo se frenan con el botón de pausa o mientras
+   el teclado tiene el foco adentro. Con "reducir movimiento" cambian sin deslizarse. */
 (function () {
   const AR = (window.AR = window.AR || {});
   const C = AR.cat;
@@ -21,7 +22,7 @@
     const pista = root.querySelector('[data-banners-pista]');
     const puntos = root.querySelector('[data-banners-puntos]');
     const pausa = root.querySelector('[data-banners-pausa]');
-    const n = lista.length;
+    const n = lista.length + 1;   // + el saludo de Navidad al final
 
     const banner = (p, i) => {
       const img = (v) => `assets/img/banners/${p.banner.imagen}-${v}.webp?v=${VERSION}`;
@@ -35,15 +36,29 @@
         </div>
       </li>`;
     };
-    pista.innerHTML = lista.map(banner).join('');
+    // saludo de fin de año: fondo de azulejos y bastones dibujados en CSS/SVG (banners.css), sin producto ni botón
+    const baston = (cls) => `<svg class="navidad-ar__baston ${cls}" viewBox="0 0 120 220" aria-hidden="true">
+        <path class="navidad-ar__baston-base" d="M38 210V70a32 32 0 0 1 64 0v14"/>
+        <path class="navidad-ar__baston-rayas" d="M38 210V70a32 32 0 0 1 64 0v14"/>
+        <path class="navidad-ar__baston-brillo" d="M31 200V72a39 39 0 0 1 20-34"/></svg>`;
+    const bannerNavidad = `<li class="banner navidad-ar" role="group" aria-roledescription="banner" aria-label="${n} de ${n}">
+        ${baston('b1 rojo')}${baston('b2 negro')}${baston('b3 negro')}${baston('b4 negro')}${baston('b5 rojo')}
+        <div class="navidad-ar__txt">
+          <h3 class="navidad-ar__titulo">Navidad AR</h3>
+          <p class="navidad-ar__sub">Sistema financiero de pago diario</p>
+          <p class="navidad-ar__saludo">les desea <b>Felices Fiestas</b></p>
+        </div>
+      </li>`;
+    pista.innerHTML = lista.map(banner).join('') + bannerNavidad;
     // copia del primero al final: del último se sigue hacia adelante sin rebobinar
     const copia = pista.firstElementChild.cloneNode(true);
     copia.setAttribute('aria-hidden', 'true');
     copia.inert = true;
     pista.append(copia);
-    puntos.innerHTML = lista.map((p, i) => `<button type="button" class="banners__punto" data-i="${i}" aria-label="Ver el banner ${i + 1}: ${C.esc(p.banner.titulo)}"></button>`).join('');
+    puntos.innerHTML = [...lista.map((p) => p.banner.titulo), 'Navidad AR: Felices Fiestas']
+      .map((t, i) => `<button type="button" class="banners__punto" data-i="${i}" aria-label="Ver el banner ${i + 1}: ${C.esc(t)}"></button>`).join('');
 
-    let actual = 0, timer = 0, parado = reduce(), encima = false, visible = true;
+    let actual = 0, timer = 0, parado = false, encima = false, visible = true;
     const ancho = () => pista.clientWidth;
     const saltar = (i) => pista.scrollTo({ left: i * ancho(), behavior: 'instant' });
     const marcar = (i) => {
@@ -66,10 +81,9 @@
       pausa.innerHTML = parado ? ICONO_SEGUIR : ICONO_PAUSA;
       pausa.setAttribute('aria-label', parado ? 'Reanudar los banners' : 'Pausar los banners');
     };
-    const parar = () => { parado = true; pintarPausa(); programar(); };
 
-    root.querySelectorAll('[data-banners-ir]').forEach((b) => b.addEventListener('click', () => { parar(); ir(actual + Number(b.dataset.bannersIr)); }));
-    puntos.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { parar(); ir(Number(b.dataset.i)); } });
+    root.querySelectorAll('[data-banners-ir]').forEach((b) => b.addEventListener('click', () => ir(actual + Number(b.dataset.bannersIr))));
+    puntos.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) ir(Number(b.dataset.i)); });
     pausa.addEventListener('click', () => { parado = !parado; pintarPausa(); programar(); });
     // deslizar con el dedo: al terminar se marca el que quedó (y la copia vuelve al primero)
     let fin = 0;
@@ -79,14 +93,13 @@
         const i = Math.round(pista.scrollLeft / ancho());
         if (i === n) saltar(0);
         if (i % n !== actual) marcar(i % n);
+        programar();   // después de deslizar con el dedo, el conteo vuelve a empezar
       }, 140);
     }, { passive: true });
-    pista.addEventListener('touchstart', parar, { passive: true });
     const marco = root.querySelector('.banners__marco');
-    marco.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { encima = true; programar(); } });
-    marco.addEventListener('pointerleave', () => { encima = marco.contains(document.activeElement) && document.activeElement.matches(':focus-visible'); programar(); });
+    // solo el foco del teclado lo frena (para poder leer y elegir); el mouse encima no
     marco.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) { encima = true; programar(); } });
-    marco.addEventListener('focusout', () => { encima = marco.matches(':hover'); programar(); });
+    marco.addEventListener('focusout', () => { encima = false; programar(); });
     document.addEventListener('visibilitychange', programar);
     let w = ancho();
     addEventListener('resize', () => { if (ancho() !== w) { w = ancho(); saltar(actual); } });

@@ -73,3 +73,54 @@ main > section.banners { padding: 0 !important; height: auto !important; min-hei
   .banners__flecha--ant { left: 8px; }
   .banners__flecha--sig { right: 8px; }
 }
+
+/* ------------------------------------------------ SALUDO "NAVIDAD AR": último banner (assets/js/promos.js)
+   Azulejos blancos y bastones de caramelo dibujados con CSS y SVG: no hay imagen que mantener. Las medidas van en
+   cqw (porcentaje del ancho del banner), así el dibujo se ve igual en cualquier pantalla. */
+.navidad-ar {
+  --azulejo: 6.4cqw; --junta: #d3d3cf;
+  container-type: inline-size; display: grid; place-items: center; background-color: #f1f1ef;
+  background-image:
+    radial-gradient(ellipse 60% 55% at 72% 22%, rgb(255 255 255 / .85), transparent 70%),
+    radial-gradient(ellipse 80% 70% at 15% 95%, rgb(0 0 0 / .06), transparent 70%),
+    linear-gradient(rgb(255 255 255 / .9) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / .9) 1px, transparent 1px),
+    linear-gradient(var(--junta) 2px, transparent 2px),
+    linear-gradient(90deg, var(--junta) 2px, transparent 2px);
+  background-size: 100% 100%, 100% 100%, var(--azulejo) var(--azulejo), var(--azulejo) var(--azulejo), var(--azulejo) var(--azulejo), var(--azulejo) var(--azulejo);
+  background-position: 0 0, 0 0, 0 2px, 2px 0, 0 0, 0 0;
+}
+.navidad-ar::before { display: none; }
+.navidad-ar__txt { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; color: #0b0b0b; }
+.navidad-ar__titulo, .navidad-ar__sub { margin: 0; font-family: "Saira Extra Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: -.01em; }
+.navidad-ar__titulo { font-size: 19cqw; font-weight: 800; line-height: .82; }
+.navidad-ar__sub { margin-top: 1.6cqw; font-size: 5.6cqw; font-weight: 700; line-height: .9; }
+.navidad-ar__saludo { margin: 1.4cqw 0 0; font: 500 2.4cqw/1.1 "Montserrat", Arial, sans-serif; text-transform: uppercase; letter-spacing: -.01em; }
+.navidad-ar__saludo b { font-weight: 800; }
+
+.navidad-ar__baston { position: absolute; z-index: 1; width: 10cqw; height: auto; overflow: visible; filter: drop-shadow(.5cqw .9cqw .7cqw rgb(0 0 0 / .28)); }
+.navidad-ar__baston path { fill: none; stroke-linecap: round; }
+.navidad-ar__baston-base { stroke: #fbfbfa; stroke-width: 26; }
+.navidad-ar__baston-rayas { stroke-width: 26; stroke-dasharray: 12 12; stroke-linecap: butt !important; }
+.navidad-ar__baston.rojo .navidad-ar__baston-rayas { stroke: #d81f26; }
+.navidad-ar__baston.negro .navidad-ar__baston-rayas { stroke: #121212; }
+.navidad-ar__baston-brillo { stroke: rgb(255 255 255 / .55); stroke-width: 5; }
+/* como en la referencia: dos arriba y dos abajo saliendo del borde, uno arriba a la derecha */
+.navidad-ar__baston.b1 { top: -6cqw; left: 8cqw; rotate: 200deg; }
+.navidad-ar__baston.b2 { top: -11cqw; left: 40cqw; rotate: 245deg; }
+.navidad-ar__baston.b3 { top: -5cqw; right: 7cqw; rotate: 150deg; }
+.navidad-ar__baston.b4 { bottom: -11cqw; left: 29cqw; rotate: 20deg; }
+.navidad-ar__baston.b5 { bottom: -12cqw; right: 16cqw; rotate: -25deg; }
+
+@media (max-width: 767px) {
+  .navidad-ar { --azulejo: 12.5cqw; }
+  .navidad-ar__titulo { font-size: 25cqw; }
+  .navidad-ar__sub { margin-top: 3cqw; font-size: 9.6cqw; text-wrap: balance; }
+  .navidad-ar__saludo { margin-top: 4cqw; font-size: 5cqw; }
+  .navidad-ar__baston { width: 19cqw; }
+  .navidad-ar__baston.b1 { top: -6cqw; left: 4cqw; }
+  .navidad-ar__baston.b2 { display: none; }
+  .navidad-ar__baston.b3 { top: -6cqw; right: 6cqw; }
+  .navidad-ar__baston.b4 { bottom: -14cqw; left: 14cqw; }
+  .navidad-ar__baston.b5 { bottom: -14cqw; right: 10cqw; }
+}

@@ -35,7 +35,9 @@ Después de cambiar un `.css` o `.js`, subir el número `?v=` de ese archivo en 
 - `assets/js/catalogo-core.js`: búsqueda, filtros y orden (sin interfaz).
 - `assets/js/catalogo.js`: pestañas, buscador, tarjetas y "ver más" (en `catalogo.html`) y el detalle del
   producto (en las dos páginas).
-- `assets/js/promos.js`: los banners de destacados del inicio (pasan solos cada 6 segundos, con pausa) y el bloque
+- `assets/js/promos.js`: los banners de destacados del inicio (pasan solos cada 6 segundos y siguen pasando aunque
+  se usen las flechas; se frenan solo con el botón de pausa), el saludo "Navidad AR" como último banner
+  (su texto está en `bannerNavidad`, y el dibujo de azulejos y bastones en `banners.css`) y el bloque
   que lleva al catálogo completo. Muestra el valor y el plazo informados: no inventa descuentos ni ofertas.
 - `assets/js/consulta.js`: lista de consulta (se guarda en el navegador con `localStorage`).
 - `assets/js/whatsapp.js`: arma todos los enlaces y mensajes de WhatsApp.
