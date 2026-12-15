@@ -16,7 +16,7 @@
     if (!root) return;
     const lista = C.productos.filter((p) => p.destacado && p.banner).sort((a, b) => a.destacado - b.destacado);
     if (!lista.length) { root.hidden = true; return; }
-    const DURACION = 6000, VERSION = '202612112300';
+    const DURACION = 6000, VERSION = '202612151500';
     const ICONO_PAUSA = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg>';
     const ICONO_SEGUIR = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3v10l8-5Z"/></svg>';
     const pista = root.querySelector('[data-banners-pista]');
@@ -24,11 +24,21 @@
     const pausa = root.querySelector('[data-banners-pausa]');
     const n = lista.length + 1;   // + el saludo de Navidad al final
 
+    // muñecos de jengibre animados encima de la foto (assets/data/jengibre.js): un grupo para escritorio y otro para celular
+    const muñecos = AR.jengibre || {};
+    const jengibre = (clave) => ['escritorio', 'celular'].map((v) => {
+      const lista = (muñecos[clave] || {})[v] || [];
+      if (!lista.length) return '';
+      return `<div class="jengibre jengibre--${v}" aria-hidden="true">${lista.map((f, k) =>
+        `<img class="jengibre__m jengibre__m--${f.mov}" src="assets/img/jengibre/${f.img}.webp?v=${VERSION}" alt="" decoding="async" loading="lazy"
+          style="left:${f.x}%;top:${f.y}%;width:${f.w}%;height:${f.h}%;--retraso:${(k * -0.7).toFixed(1)}s">`).join('')}</div>`;
+    }).join('');
     const banner = (p, i) => {
       const img = (v) => `assets/img/banners/${p.banner.imagen}-${v}.webp?v=${VERSION}`;
       return `<li class="banner" role="group" aria-roledescription="banner" aria-label="${i + 1} de ${n}">
         <picture><source media="(max-width: 767px)" srcset="${img('celular')}" width="1080" height="1350">
           <img class="banner__img" src="${img('escritorio')}" alt="${C.esc(p.nombre)} con galletitas de jengibre y luces cálidas" width="2400" height="1000" decoding="async" loading="lazy"></picture>
+        ${jengibre(p.banner.imagen)}
         <div class="banner__txt">
           <h3 class="banner__titulo">${C.esc(p.banner.titulo)}</h3>
           <p class="banner__datos"><span>Plazo: ${C.esc(C.textoPlazo(p))}</span><span>Valor informado: ${C.esc(C.textoValor(p))}</span></p>
@@ -78,6 +88,7 @@
       if (!parado && !encima && visible && !document.hidden) timer = setTimeout(() => ir(actual + 1), DURACION);
     }
     const pintarPausa = () => {
+      root.classList.toggle('banners--quietos', parado);
       pausa.innerHTML = parado ? ICONO_SEGUIR : ICONO_PAUSA;
       pausa.setAttribute('aria-label', parado ? 'Reanudar los banners' : 'Pausar los banners');
     };
