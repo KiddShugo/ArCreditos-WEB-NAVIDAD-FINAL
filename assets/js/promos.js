@@ -36,13 +36,8 @@
         </div>
       </li>`;
     };
-    // saludo de fin de año: fondo de azulejos y bastones dibujados en CSS/SVG (banners.css), sin producto ni botón
-    const baston = (cls) => `<svg class="navidad-ar__baston ${cls}" viewBox="0 0 120 220" aria-hidden="true">
-        <path class="navidad-ar__baston-base" d="M38 210V70a32 32 0 0 1 64 0v14"/>
-        <path class="navidad-ar__baston-rayas" d="M38 210V70a32 32 0 0 1 64 0v14"/>
-        <path class="navidad-ar__baston-brillo" d="M31 200V72a39 39 0 0 1 20-34"/></svg>`;
+    // saludo de fin de año: fondo de azulejos y bastones (imagen en banners.css), sin producto ni botón
     const bannerNavidad = `<li class="banner navidad-ar" role="group" aria-roledescription="banner" aria-label="${n} de ${n}">
-        ${baston('b1 rojo')}${baston('b2 negro')}${baston('b3 negro')}${baston('b4 negro')}${baston('b5 rojo')}
         <div class="navidad-ar__txt">
           <h3 class="navidad-ar__titulo">Navidad AR</h3>
           <p class="navidad-ar__sub">Sistema financiero de pago diario</p>
