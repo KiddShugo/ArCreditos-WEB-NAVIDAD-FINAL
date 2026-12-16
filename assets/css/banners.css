@@ -78,7 +78,7 @@ main > section.banners { padding: 0 !important; height: auto !important; min-hei
    Fondo: foto de azulejos y bastones de caramelo hecha por código (assets/img/banners/navidad-ar-*.webp, una para
    escritorio y otra para celular). El texto va encima en HTML, así se lee nítido en cualquier pantalla. */
 .navidad-ar {
-  container-type: inline-size; display: grid; place-items: center; background: #e9e9e7 url("../img/banners/navidad-ar-escritorio.webp") center / cover no-repeat;
+  container-type: inline-size; display: grid; place-items: center; background: #e9e9e7 url("../img/banners/navidad-ar-escritorio.webp?v=2") center / cover no-repeat;
 }
 .navidad-ar::before { display: none; }
 .navidad-ar__txt { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; color: #0b0b0b; }
@@ -90,7 +90,7 @@ main > section.banners { padding: 0 !important; height: auto !important; min-hei
 
 
 @media (max-width: 767px) {
-  .navidad-ar { background-image: url("../img/banners/navidad-ar-celular.webp"); }
+  .navidad-ar { background-image: url("../img/banners/navidad-ar-celular.webp?v=2"); }
   .navidad-ar__titulo { font-size: 25cqw; }
   .navidad-ar__sub { margin-top: 3cqw; font-size: 9.6cqw; text-wrap: balance; }
   .navidad-ar__saludo { margin-top: 4cqw; font-size: 5cqw; }
