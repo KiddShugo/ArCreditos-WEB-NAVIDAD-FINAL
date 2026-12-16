@@ -16,7 +16,7 @@
     if (!root) return;
     const lista = C.productos.filter((p) => p.destacado && p.banner).sort((a, b) => a.destacado - b.destacado);
     if (!lista.length) { root.hidden = true; return; }
-    const DURACION = 6000, VERSION = '202612160100';
+    const DURACION = 6000, VERSION = '202612112300';
     const ICONO_PAUSA = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg>';
     const ICONO_SEGUIR = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3v10l8-5Z"/></svg>';
     const pista = root.querySelector('[data-banners-pista]');
@@ -24,55 +24,11 @@
     const pausa = root.querySelector('[data-banners-pausa]');
     const n = lista.length + 1;   // + el saludo de Navidad al final
 
-    // escena por capas (assets/data/jengibre.js): fondo (la foto del banner), producto y muñecos de jengibre animados.
-    // Hay una escena para escritorio y otra para celular; el CSS muestra la que corresponde.
-    const escenas = AR.escenas || {};
-    const pos = (o) => `left:${o.x}%;top:${o.y}%;width:${o.w}%;height:${o.h}%`;
-    // guirnalda de luces sobre el producto (AR.guirnaldas): un SVG del tamaño del producto, con lamparitas que titilan.
-    // El SVG usa un lienzo de 1000 de ancho con la misma proporción que el producto, así las lamparitas quedan redondas.
-    const guirnalda = (clave, pr, v, ancho = 1000) => {
-      const tiras = (AR.guirnaldas || {})[clave];
-      if (!tiras) return '';
-      const alto = ancho * (pr.h / pr.w) * (v === 'celular' ? 1350 / 1080 : 1000 / 2400);   // proporción alto/ancho del banner
-      const r = 0.005 * 100 / pr.w * ancho;   // lamparita de 0,5 % del ancho del banner
-      let cables = '', focos = '', k = 0;
-      tiras.forEach(([x0, y0, x1, y1, caida]) => {
-        const a = [x0 * ancho, y0 * alto], b = [x1 * ancho, y1 * alto];
-        const c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 2 * caida * alto];
-        cables += `<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}"/>`;
-        const largo = Math.hypot(b[0] - a[0], b[1] - a[1]);
-        const cuantas = Math.max(3, Math.round(largo / (r * 7.5)));
-        for (let i = 0; i <= cuantas; i++) {
-          const t = i / cuantas, u = 1 - t;
-          const x = u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], y = u * u * a[1] + 2 * u * t * c[1] + t * t * b[1];
-          focos += `<g class="luz" style="--d:${((k++ * 0.37) % 1.9).toFixed(2)}s"><circle class="luz__halo" fill="url(#luz-${clave}-${v})" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 3).toFixed(1)}"/><circle class="luz__foco" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/></g>`;
-        }
-      });
-      return `<svg class="escena__luces" viewBox="0 0 ${ancho} ${alto.toFixed(1)}" preserveAspectRatio="none" style="${pos(pr)}">
-          <defs><radialGradient id="luz-${clave}-${v}"><stop offset="0" stop-color="#fff0c4" stop-opacity="1"/><stop offset=".3" stop-color="#ffc060" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/></radialGradient></defs>
-          <g class="luces__cable" style="stroke-width:${(r * 0.28).toFixed(2)}">${cables}</g>${focos}</svg>`;
-    };
-    const escena = (p) => ['escritorio', 'celular'].map((v) => {
-      const e = (escenas[p.banner.imagen] || {})[v];
-      if (!e) return '';
-      const muñeco = (f, k) => `<img class="jengibre__m jengibre__m--${f.mov}${f.detras ? ' jengibre__m--detras' : ''}" src="assets/img/jengibre/${f.img}.webp?v=${VERSION}" alt="" decoding="async" loading="lazy" style="${pos(f)};--retraso:${(k * -0.45).toFixed(2)}s">`;
-      const sombra = (f) => f.sombra ? `<span class="escena__sombra" style="left:${f.x + f.w * .08}%;top:${f.y + f.h * .955}%;width:${f.w * .84}%"></span>` : '';
-      const pr = e.producto;
-      const luces = guirnalda(p.banner.imagen, pr, v);
-      return `<div class="escena escena--${v}">
-          ${e.muñecos.map(sombra).join('')}<span class="escena__sombra escena__sombra--producto" style="left:${pr.x}%;top:${pr.y + pr.h * .975}%;width:${pr.w}%"></span>
-          ${e.muñecos.map((f, k) => f.detras ? muñeco(f, k) : '').join('')}
-          <img class="escena__producto" src="assets/img/banners/${p.banner.imagen}-producto.webp?v=${VERSION}" alt="" decoding="async" loading="lazy" style="${pos(pr)}">
-          ${luces}
-          ${e.muñecos.map((f, k) => f.detras ? '' : muñeco(f, k)).join('')}
-        </div>`;
-    }).join('');
     const banner = (p, i) => {
       const img = (v) => `assets/img/banners/${p.banner.imagen}-${v}.webp?v=${VERSION}`;
       return `<li class="banner" role="group" aria-roledescription="banner" aria-label="${i + 1} de ${n}">
         <picture><source media="(max-width: 767px)" srcset="${img('celular')}" width="1080" height="1350">
-          <img class="banner__img" src="${img('escritorio')}" alt="${C.esc(p.nombre)} con galletitas de jengibre que se mueven" width="2400" height="1000" decoding="async" loading="lazy"></picture>
-        <div class="escenas" aria-hidden="true">${escena(p)}</div>
+          <img class="banner__img" src="${img('escritorio')}" alt="${C.esc(p.nombre)} con galletitas de jengibre y luces cálidas" width="2400" height="1000" decoding="async" loading="lazy"></picture>
         <div class="banner__txt">
           <h3 class="banner__titulo">${C.esc(p.banner.titulo)}</h3>
           <p class="banner__datos"><span>Plazo: ${C.esc(C.textoPlazo(p))}</span><span>Valor informado: ${C.esc(C.textoValor(p))}</span></p>
@@ -82,9 +38,9 @@
     };
     // saludo de fin de año: fondo de azulejos y bastones dibujados en CSS/SVG (banners.css), sin producto ni botón
     const baston = (cls) => `<svg class="navidad-ar__baston ${cls}" viewBox="0 0 120 220" aria-hidden="true">
-        <g class="navidad-ar__baston-g"><path class="navidad-ar__baston-base" d="M38 210V70a32 32 0 0 1 64 0v14"/>
+        <path class="navidad-ar__baston-base" d="M38 210V70a32 32 0 0 1 64 0v14"/>
         <path class="navidad-ar__baston-rayas" d="M38 210V70a32 32 0 0 1 64 0v14"/>
-        <path class="navidad-ar__baston-brillo" d="M31 200V72a39 39 0 0 1 20-34"/></g></svg>`;
+        <path class="navidad-ar__baston-brillo" d="M31 200V72a39 39 0 0 1 20-34"/></svg>`;
     const bannerNavidad = `<li class="banner navidad-ar" role="group" aria-roledescription="banner" aria-label="${n} de ${n}">
         ${baston('b1 rojo')}${baston('b2 negro')}${baston('b3 negro')}${baston('b4 negro')}${baston('b5 rojo')}
         <div class="navidad-ar__txt">
@@ -122,7 +78,6 @@
       if (!parado && !encima && visible && !document.hidden) timer = setTimeout(() => ir(actual + 1), DURACION);
     }
     const pintarPausa = () => {
-      root.classList.toggle('banners--quietos', parado);
       pausa.innerHTML = parado ? ICONO_SEGUIR : ICONO_PAUSA;
       pausa.setAttribute('aria-label', parado ? 'Reanudar los banners' : 'Pausar los banners');
     };
